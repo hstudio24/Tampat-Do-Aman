@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+<meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tampat Do Aman · Tip of Borneo Coastal Eco-Retreat, Kudat</title>
@@ -88,6 +89,7 @@
   </style>
 </head>
 <body class="bg-sand text-navy antialiased selection:bg-terracotta/20 selection:text-navy">
+<div id="demo-banner" style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#664d03;padding:10px 16px;text-align:center;font:600 14px/1.4 system-ui,sans-serif;border-bottom:1px solid #ffda6a;">DEMO ONLY: design preview, not the official website. No payments are accepted here.</div>
 
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION & TRILINGUAL SWITCHER (EN / BM / 中文)                 -->
@@ -920,7 +922,7 @@
                   Account / DuitNow ID
                 </p>
                 <div class="flex items-center justify-center sm:justify-start gap-2">
-                  <span id="bankAccountNumber" class="font-mono text-sm font-bold text-terracotta">5101 4482 9012</span>
+                  <span id="bankAccountNumber" class="font-mono text-sm font-bold text-terracotta">[Demo account number]</span>
                   <button type="button" onclick="copyBankAccount()"
                     class="text-xs font-semibold bg-sandDeep hover:bg-navy/10 text-navy px-2.5 py-1 rounded-lg border border-navy/15 transition cursor-pointer">
                     <span id="copyAcctBtnText" data-i18n="copyAcctBtn">Copy Account</span>
@@ -969,11 +971,11 @@
             </div>
           </div>
 
-          <!-- Generate Official Booking Voucher Button -->
+          <!-- Generate Demo Booking Voucher Button -->
           <div>
             <button type="button" id="generateVoucherBtn" onclick="generateOfficialVoucher()" disabled
               class="w-full py-3.5 px-5 rounded-xl font-semibold text-sm shadow transition flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed bg-terracotta hover:bg-terracottaDark text-white cursor-pointer">
-              <span data-i18n="generateVoucherBtn">Generate Official Booking Voucher</span>
+              <span data-i18n="generateVoucherBtn">Generate Demo Booking Voucher</span>
             </button>
 
             <!-- Availability Check WhatsApp Line Directly Below Button -->
@@ -1013,7 +1015,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- OFFICIAL BOOKING E-VOUCHER MODAL                                      -->
+  <!-- DEMO BOOKING E-VOUCHER MODAL                                      -->
   <!-- ===================================================================== -->
   <div id="voucherModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-navy/65 backdrop-blur-xs overflow-y-auto" onclick="closeVoucherModal(event)">
     <div class="bg-sandCard rounded-3xl max-w-xl w-full shadow-floating border border-navy/15 overflow-hidden my-auto" onclick="event.stopPropagation()">
@@ -1022,7 +1024,7 @@
       <div class="bg-navy text-white px-6 py-5 flex items-start justify-between gap-4">
         <div>
           <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-200" data-i18n="voucherEyebrow">
-            Official Booking E-Voucher
+            Demo Booking E-Voucher
           </span>
           <h3 class="font-editorial text-2xl font-semibold mt-0.5">Tampat Do Aman</h3>
           <p class="text-xs text-sand/80 mt-0.5">Kampung Bavanggazo, Simpang Mengayau, 89050 Kudat, Sabah</p>
@@ -1440,13 +1442,13 @@
         chooseSlipPrompt: 'Tap to attach transfer receipt (JPG, PNG, WEBP)',
         slipAttachedTag: 'Receipt Preview Attached',
         removeSlipBtn: 'Remove',
-        generateVoucherBtn: 'Generate Official Booking Voucher',
+        generateVoucherBtn: 'Generate Demo Booking Voucher',
         doubleCheckPrefix: 'Want to double-check chalet availability before transferring?',
         chatWhatsappLink: 'Chat with us on WhatsApp',
         backStepBtn: '← Back',
         totalLabel: 'Total',
         continuePaymentBtn: 'Continue to Payment →',
-        voucherEyebrow: 'Official Booking E-Voucher',
+        voucherEyebrow: 'Demo Booking E-Voucher',
         saveVoucherPngBtn: 'Save Voucher (PNG)',
         shareVoucherBtn: 'Share Voucher',
         sendWhatsappBtn: 'Send Booking to WhatsApp',
@@ -1553,13 +1555,13 @@
         chooseSlipPrompt: 'Ketik untuk muat naik resit pindahan (JPG, PNG, WEBP)',
         slipAttachedTag: 'Pratonton Resit Dilampirkan',
         removeSlipBtn: 'Buang',
-        generateVoucherBtn: 'Jana E-Baucar Tempahan Rasmi',
+        generateVoucherBtn: 'Jana E-Baucar Tempahan Demo',
         doubleCheckPrefix: 'Ingin menyemak kekosongan chalet sebelum membuat pindahan?',
         chatWhatsappLink: 'Sembang dengan kami di WhatsApp',
         backStepBtn: '← Kembali',
         totalLabel: 'Jumlah',
         continuePaymentBtn: 'Teruskan ke Pembayaran →',
-        voucherEyebrow: 'E-Baucar Tempahan Rasmi',
+        voucherEyebrow: 'E-Baucar Tempahan Demo',
         saveVoucherPngBtn: 'Simpan Baucar (PNG)',
         shareVoucherBtn: 'Kongsi Baucar',
         sendWhatsappBtn: 'Hantar Tempahan ke WhatsApp',
@@ -1568,7 +1570,7 @@
         nightWord: 'Malam',
         nightsWord: 'Malam',
         perNightSuffix: '/ malam',
-        modeInstantText: '<strong>Mod Kunci Segera 100%:</strong> Pindahkan 100% jumlah penginapan + tambahan + deposit RM 100 sekarang dan muat naik resit untuk menjana baucar rasmi segera.',
+        modeInstantText: '<strong>Mod Kunci Segera 100%:</strong> Pindahkan 100% jumlah penginapan + tambahan + deposit RM 100 sekarang dan muat naik resit untuk menjana baucar demo segera.',
         modeHoldText: '<strong>Peraturan Pegangan 2 Jam:</strong> Hantar tiket tempahan ke WhatsApp dahulu—tarikh dipegang selama <strong>2 jam</strong> dan perlu dibayar 100% beserta resit sebelum dilepaskan kepada tetamu lain.'
       },
       zh: {
@@ -1666,13 +1668,13 @@
         chooseSlipPrompt: '点击上传转账截图（JPG、PNG、WEBP）',
         slipAttachedTag: '已附上付款凭证预览',
         removeSlipBtn: '移除',
-        generateVoucherBtn: '生成官方预订电子凭证',
+        generateVoucherBtn: '生成演示预订电子凭证',
         doubleCheckPrefix: '转账前想再次确认房态？',
         chatWhatsappLink: '通过 WhatsApp 联系我们',
         backStepBtn: '← 返回',
         totalLabel: '合计',
         continuePaymentBtn: '前往付款 →',
-        voucherEyebrow: '官方预订电子凭证',
+        voucherEyebrow: '演示预订电子凭证',
         saveVoucherPngBtn: '保存凭证（PNG）',
         shareVoucherBtn: '分享凭证',
         sendWhatsappBtn: '发送预订至 WhatsApp',
@@ -2527,7 +2529,7 @@
 
       const statusBadgeText = v.bookingMode === 'HOLD_2HR'
         ? '2-Hr Hold · Slip Attached'
-        : '100% Paid · Slip Attached';
+        : 'Demo: no payment made';
 
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 bg-sand p-3.5 rounded-2xl border border-navy/10">
@@ -2581,7 +2583,7 @@
             <span class="font-semibold text-seaglass">${formatRM(v.deposit)} (Returned at Checkout)</span>
           </div>
           <div class="flex justify-between pt-1.5 border-t border-navy/10 text-sm font-bold text-navy">
-            <span>100% Paid Total (Incl. Deposit):</span>
+            <span>Demo Total (no payment made) (Incl. Deposit):</span>
             <span class="text-terracotta">${formatRM(v.grandTotal)}</span>
           </div>
         </div>
@@ -2626,7 +2628,7 @@
         `Dates: ${v.checkIn} to ${v.checkOut} (${nightsLabel})`,
         `Guests: ${v.adults} Adults, ${v.children} Children`,
         `Add-Ons: ${addonsStr}`,
-        `100% Paid Total: ${formatRM(v.grandTotal)} (Incl. RM 100 Refundable Security Deposit)`,
+        `Demo Total (no payment made): ${formatRM(v.grandTotal)} (Incl. RM 100 Refundable Security Deposit)`,
         `Arrival / Notes: ${v.arrivalTime || '-'} | ${v.specialRequests || '-'}`,
         `Location: Kampung Bavanggazo, Simpang Mengayau, Kudat, Sabah`
       ].join('\n');
@@ -2658,7 +2660,7 @@
 
       ctx.fillStyle = '#FDE68A';
       ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('OFFICIAL BOOKING E-VOUCHER', 56, 62);
+      ctx.fillText('DEMO BOOKING E-VOUCHER', 56, 62);
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = 'bold 42px Georgia, serif';
@@ -2685,7 +2687,7 @@
 
       ctx.fillStyle = '#2E7D7B';
       ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('100% PAID · SLIP UPLOADED', 560, 292);
+      ctx.fillText('DEMO: NO PAYMENT MADE', 560, 292);
 
       // Details list
       const lines = [
@@ -2696,7 +2698,7 @@
         ['Check-In / Out', `${v.checkIn}  →  ${v.checkOut} (${v.nights}N)`],
         ['Guests', `${v.adults} Adults, ${v.children} Children`],
         ['Hours & Deposit', 'Check-In 2:00 PM · Check-Out 11:00 AM · RM 100 Deposit'],
-        ['100% Paid Total', formatRM(v.grandTotal)]
+        ['Demo Total (no payment made)', formatRM(v.grandTotal)]
       ];
 
       let yPos = 385;
@@ -2705,8 +2707,8 @@
         ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
         ctx.fillText(`${label}:`, 56, yPos);
 
-        ctx.fillStyle = label === '100% Paid Total' ? '#D46A4E' : '#182B32';
-        ctx.font = label === '100% Paid Total' ? 'bold 24px "Plus Jakarta Sans", sans-serif' : 'bold 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = label === 'Demo Total (no payment made)' ? '#D46A4E' : '#182B32';
+        ctx.font = label === 'Demo Total (no payment made)' ? 'bold 24px "Plus Jakarta Sans", sans-serif' : 'bold 20px "Plus Jakarta Sans", sans-serif';
         ctx.fillText(String(value), 275, yPos);
         yPos += 58;
       });
