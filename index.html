@@ -266,9 +266,9 @@
 
       <!-- Desktop Anchor Links -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-navySoft">
+        <a href="#availability" class="hover:text-terracotta transition hidden lg:inline" data-i18n="navAvail">Availability</a>
         <a href="#stays" class="hover:text-terracotta transition" data-i18n="navStays">Chalets &amp; Stays</a>
         <a href="#addons" class="hover:text-terracotta transition" data-i18n="navAddons">Kudat Experiences</a>
-        <a href="#availability" class="hover:text-terracotta transition hidden lg:inline" data-i18n="navAvail">Availability</a>
         <a href="#facilities" class="hover:text-terracotta transition" data-i18n="navFacilities">Facilities &amp; Rules</a>
         <a href="#reviews" class="hover:text-terracotta transition hidden lg:inline" data-i18n="navReviews">Reviews</a>
       </nav>
@@ -342,9 +342,47 @@
         </div>
       </div>
 
+          </div>
+  </section>
+
+<section id="availability" class="pt-6 pb-4 sm:pt-8 bg-sand reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-seaglass mb-1.5" data-i18n="availEyebrow">Real-time feel, zero guesswork</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-navy" data-i18n="availTitle">Check Availability</h2>
+        <p class="text-sm text-navySoft mt-1" data-i18n="availSubtitle">Pick a chalet, then tap your check-in and check-out dates. Striped dates are already taken.</p>
+      </div>
+
+      <div class="grid gap-6">
+        <div class="bg-sandCard rounded-3xl border border-navy/10 p-4 sm:p-6 shadow-coastal">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <select id="calUnit" onchange="onCalUnitChange()" aria-label="Choose unit"
+              class="bg-sand border border-navy/15 rounded-xl px-3 py-2 text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-seaglass/40"></select>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="calShift(-1)" id="calPrev" aria-label="Previous months"
+                class="w-9 h-9 rounded-full border border-navy/15 bg-sand hover:bg-sandDeep text-navy cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">‹</button>
+              <button type="button" onclick="calShift(1)" id="calNext" aria-label="Next months"
+                class="w-9 h-9 rounded-full border border-navy/15 bg-sand hover:bg-sandDeep text-navy cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">›</button>
+            </div>
+          </div>
+          <div id="calGrid" class="grid md:grid-cols-2 gap-6"></div>
+          <div class="flex flex-wrap gap-4 mt-5 text-[11px] font-semibold text-navySoft">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-sand border border-navy/20"></span><span data-i18n="availLegendFree">Available</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded" style="background:repeating-linear-gradient(135deg,#f2ebe0,#f2ebe0 3px,#eadfce 3px,#eadfce 6px)"></span><span data-i18n="availLegendBooked">Booked</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-seaglass"></span><span data-i18n="availLegendSel">Your dates</span></span>
+          </div>
+          <!-- Demo data note: remove this line once you connect a real calendar -->
+          <p class="text-[11px] text-navySoft/80 mt-3" data-i18n="availDemoNote">Demo availability. In the live version this syncs with the owner's Google Calendar or Sheet.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<section id="quickbook" class="pb-8 sm:pb-10 bg-sand"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Inline Quick Stay Search Bar Right Below Hero -->
       <form id="quickSearchForm" onsubmit="handleQuickSearch(event)"
-        class="relative z-20 -mt-6 sm:-mt-8 mx-auto max-w-5xl bg-sandCard rounded-2xl sm:rounded-full p-4 sm:p-2.5 shadow-coastal border border-navy/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
+        class="relative z-20 mx-auto max-w-5xl bg-sandCard rounded-2xl sm:rounded-full p-4 sm:p-2.5 shadow-coastal border border-navy/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
         <!-- Check-In Date -->
         <div class="px-3 py-1">
           <label for="searchCheckIn" class="block text-[11px] font-bold uppercase tracking-wider text-navySoft mb-0.5" data-i18n="searchCheckIn">
@@ -412,6 +450,16 @@
           Show All Stays
         </button>
       </div>
+      <div class="max-w-md mx-auto mt-5"><aside class="bg-navy text-white rounded-3xl p-5 sm:p-6 shadow-floating h-fit">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-seaglassLight/80 mb-2" data-i18n="calSummaryTitle">Your stay</div>
+          <div id="calSummaryUnit" class="font-editorial text-lg font-semibold leading-snug"></div>
+          <div id="calSummaryDates" class="text-sm text-white/80 mt-1" data-i18n="calPickIn">Pick your check-in date</div>
+          <div id="calSummaryPrice" class="text-2xl font-bold text-terracotta mt-3 hidden"></div>
+          <button type="button" id="calBookBtn" onclick="bookFromCalendar()" disabled
+            class="mt-4 w-full bg-terracotta hover:bg-terracottaDark disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-full transition cursor-pointer" data-i18n="calBookThese">Book these dates</button>
+          <a id="calWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="mt-2.5 w-full inline-flex items-center justify-center gap-2 border border-white/25 hover:bg-white/10 text-white text-sm font-semibold py-2.5 rounded-full transition" data-i18n="calAskWa">Ask on WhatsApp</a>
+        </aside></div>
     </div>
   </section>
 
@@ -504,51 +552,7 @@
   <!-- ===================================================================== -->
   <!-- NEW: LIVE-STYLE AVAILABILITY CALENDAR + PROMOS                        -->
   <!-- ===================================================================== -->
-  <section id="availability" class="py-12 sm:py-16 bg-sand reveal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8">
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-seaglass mb-1.5" data-i18n="availEyebrow">Real-time feel, zero guesswork</span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-navy" data-i18n="availTitle">Check Availability</h2>
-        <p class="text-sm text-navySoft mt-1" data-i18n="availSubtitle">Pick a chalet, then tap your check-in and check-out dates. Striped dates are already taken.</p>
-      </div>
-
-      <div class="grid lg:grid-cols-[1fr_320px] gap-6">
-        <div class="bg-sandCard rounded-3xl border border-navy/10 p-4 sm:p-6 shadow-coastal">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <select id="calUnit" onchange="onCalUnitChange()" aria-label="Choose unit"
-              class="bg-sand border border-navy/15 rounded-xl px-3 py-2 text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-seaglass/40"></select>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="calShift(-1)" id="calPrev" aria-label="Previous months"
-                class="w-9 h-9 rounded-full border border-navy/15 bg-sand hover:bg-sandDeep text-navy cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">‹</button>
-              <button type="button" onclick="calShift(1)" id="calNext" aria-label="Next months"
-                class="w-9 h-9 rounded-full border border-navy/15 bg-sand hover:bg-sandDeep text-navy cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">›</button>
-            </div>
-          </div>
-          <div id="calGrid" class="grid md:grid-cols-2 gap-6"></div>
-          <div class="flex flex-wrap gap-4 mt-5 text-[11px] font-semibold text-navySoft">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-sand border border-navy/20"></span><span data-i18n="availLegendFree">Available</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded" style="background:repeating-linear-gradient(135deg,#f2ebe0,#f2ebe0 3px,#eadfce 3px,#eadfce 6px)"></span><span data-i18n="availLegendBooked">Booked</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-seaglass"></span><span data-i18n="availLegendSel">Your dates</span></span>
-          </div>
-          <!-- Demo data note: remove this line once you connect a real calendar -->
-          <p class="text-[11px] text-navySoft/80 mt-3" data-i18n="availDemoNote">Demo availability. In the live version this syncs with the owner's Google Calendar or Sheet.</p>
-        </div>
-
-        <aside class="bg-navy text-white rounded-3xl p-5 sm:p-6 shadow-floating h-fit lg:sticky lg:top-28">
-          <div class="text-[11px] font-bold uppercase tracking-widest text-seaglassLight/80 mb-2" data-i18n="calSummaryTitle">Your stay</div>
-          <div id="calSummaryUnit" class="font-editorial text-lg font-semibold leading-snug"></div>
-          <div id="calSummaryDates" class="text-sm text-white/80 mt-1" data-i18n="calPickIn">Pick your check-in date</div>
-          <div id="calSummaryPrice" class="text-2xl font-bold text-terracotta mt-3 hidden"></div>
-          <button type="button" id="calBookBtn" onclick="bookFromCalendar()" disabled
-            class="mt-4 w-full bg-terracotta hover:bg-terracottaDark disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-full transition cursor-pointer" data-i18n="calBookThese">Book these dates</button>
-          <a id="calWaBtn" href="#" target="_blank" rel="noopener noreferrer"
-            class="mt-2.5 w-full inline-flex items-center justify-center gap-2 border border-white/25 hover:bg-white/10 text-white text-sm font-semibold py-2.5 rounded-full transition" data-i18n="calAskWa">Ask on WhatsApp</a>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
   <!-- NEW: PROMOS                                                           -->
   <!-- ===================================================================== -->
   <section id="offers" class="pb-12 sm:pb-16 bg-sand reveal">
@@ -1471,6 +1475,10 @@
       <a href="#top" class="mnav-item" data-target="top">
         <span class="mnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9"/></svg></span>
         <span class="mnav-label" data-i18n="mnavHome">Home</span>
+      </a>
+      <a href="#availability" class="mnav-item" data-target="availability">
+        <span class="mnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <span class="mnav-label" data-i18n="mnavDates">Dates</span>
       </a>
       <a href="#stays" class="mnav-item" data-target="stays">
         <span class="mnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 15h18"/><path d="M3 20v-2M21 20v-2"/><path d="M7 9V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/></svg></span>
@@ -3269,7 +3277,7 @@
       if (!nav) return;
       const pill = nav.querySelector('.mnav-pill');
       const items = Array.from(nav.querySelectorAll('.mnav-item[data-target]'));
-      const sections = items.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+      const sections = items.map(a => document.getElementById(a.dataset.target)).concat([document.getElementById('quickbook')]).filter(Boolean);
       let activeId = null;
       let ticking = false;
 
@@ -3295,10 +3303,11 @@
       function spy() {
         ticking = false;
         const line = window.innerHeight * 0.4; // reading line
-        let current = null;
+        let current = items.length ? items[0].dataset.target : null, best = -Infinity;
         sections.forEach(sec => {
-          const r = sec.getBoundingClientRect();
-          if (r.top <= line && r.bottom > line) current = sec.id;
+          const top = sec.getBoundingClientRect().top;
+          // the section whose top most recently crossed the reading line stays active
+          if (top <= line && top > best) { best = top; current = sec.id === 'quickbook' ? 'availability' : sec.id; }
         });
         setActive(current);
       }
@@ -3352,6 +3361,9 @@
     Object.assign(I18N.en, {"navAvail": "Availability", "navReviews": "Reviews", "availEyebrow": "Real-time feel, zero guesswork", "availTitle": "Check Availability", "availSubtitle": "Pick a chalet, then tap your check-in and check-out dates. Striped dates are already taken.", "availLegendFree": "Available", "availLegendBooked": "Booked", "availLegendSel": "Your dates", "availDemoNote": "Demo availability. In the live version this syncs with the owner's Google Calendar or Sheet.", "calSummaryTitle": "Your stay", "calPickIn": "Pick your check-in date", "calPickOut": "Now pick your check-out date", "calBookThese": "Book these dates", "calAskWa": "Ask on WhatsApp", "calUnavailable": "Some of those nights are already booked.", "offerLongTitle": "Long-stay discount", "offerLongDesc": "Automatic: 5% off for 3+ nights, 10% off for 5+ nights.", "offerWeekTitle": "Weekday escape", "offerWeekDesc": "Stay Sunday to Thursday nights only and enter code <b>WEEKDAY</b> in the booking panel.", "offerDirectTitle": "Book-direct bonus", "offerDirectDesc": "Skip the booking-app fees. Enter code <b>DIRECT10</b> for 10% off your stay.", "offerNote": "Only the single best discount applies to the room rate. Promos do not apply to add-ons or the refundable deposit.", "promoLabel": "Promo code", "promoApply": "Apply", "promoOk": "Code applied", "promoBad": "That code is not valid for these dates.", "promoLong": "Long-stay discount", "promoWeekdayName": "Weekday escape (WEEKDAY)", "promoDirectName": "Book-direct bonus (DIRECT10)", "waEnquiryBtn": "Send this booking on WhatsApp", "slotTaken": "These dates are no longer free for this unit. Please choose other dates.", "galEyebrow": "A look around", "galTitle": "Life at Tampat Do Aman", "revEyebrow": "Guests say it best", "revTitle": "What Our Guests Say", "revBadge": "Google rating", "revNote": "Sample reviews for this demo. Replace with real guest quotes before launch.", "nearEyebrow": "Right on your doorstep", "nearTitle": "Nearby", "nearSubtitle": "Approximate driving times from the retreat.", "nearTip": "Tip of Borneo", "nearLonghouse": "Rungus longhouse villages", "nearTown": "Kudat town & market", "nearAirport": "Kudat Airport", "nearKK": "Kota Kinabalu", "weatherTitle": "Weather at the Tip", "weatherFallback": "Warm and breezy all year, usually 25–32°C. Sunsets here are the main event.", "weatherSun": "Sunrise {r} · Sunset {s}", "qrTitle": "Scan to book", "qrSub": "Print this on flyers, signage and room cards.", "qrDownload": "Download QR"});
     Object.assign(I18N.bm, {"navAvail": "Ketersediaan", "navReviews": "Ulasan", "availEyebrow": "Terkini, tanpa teka-teki", "availTitle": "Semak Ketersediaan", "availSubtitle": "Pilih chalet, kemudian ketik tarikh daftar masuk dan daftar keluar. Tarikh berjalur sudah ditempah.", "availLegendFree": "Tersedia", "availLegendBooked": "Ditempah", "availLegendSel": "Tarikh anda", "availDemoNote": "Ketersediaan demo. Dalam versi sebenar ia disegerakkan dengan Google Calendar atau Sheet pemilik.", "calSummaryTitle": "Penginapan anda", "calPickIn": "Pilih tarikh daftar masuk", "calPickOut": "Kini pilih tarikh daftar keluar", "calBookThese": "Tempah tarikh ini", "calAskWa": "Tanya di WhatsApp", "calUnavailable": "Sebahagian malam itu sudah ditempah.", "offerLongTitle": "Diskaun penginapan panjang", "offerLongDesc": "Automatik: diskaun 5% untuk 3+ malam, 10% untuk 5+ malam.", "offerWeekTitle": "Percutian hari bekerja", "offerWeekDesc": "Menginap malam Ahad hingga Khamis sahaja dan masukkan kod <b>WEEKDAY</b> di panel tempahan.", "offerDirectTitle": "Bonus tempah terus", "offerDirectDesc": "Elak caj aplikasi tempahan. Masukkan kod <b>DIRECT10</b> untuk diskaun 10%.", "offerNote": "Hanya satu diskaun terbaik dikenakan pada kadar bilik. Promosi tidak terpakai untuk add-on atau deposit boleh dikembalikan.", "promoLabel": "Kod promosi", "promoApply": "Guna", "promoOk": "Kod digunakan", "promoBad": "Kod itu tidak sah untuk tarikh ini.", "promoLong": "Diskaun penginapan panjang", "promoWeekdayName": "Percutian hari bekerja (WEEKDAY)", "promoDirectName": "Bonus tempah terus (DIRECT10)", "waEnquiryBtn": "Hantar tempahan ini melalui WhatsApp", "slotTaken": "Tarikh ini tidak lagi kosong untuk unit ini. Sila pilih tarikh lain.", "galEyebrow": "Jenguk sekeliling", "galTitle": "Kehidupan di Tampat Do Aman", "revEyebrow": "Kata tetamu", "revTitle": "Apa Kata Tetamu Kami", "revBadge": "Penilaian Google", "revNote": "Ulasan contoh untuk demo ini. Gantikan dengan ulasan tetamu sebenar sebelum dilancarkan.", "nearEyebrow": "Di depan pintu anda", "nearTitle": "Berdekatan", "nearSubtitle": "Anggaran masa pemanduan dari tapak peranginan.", "nearTip": "Tip of Borneo", "nearLonghouse": "Kampung rumah panjang Rungus", "nearTown": "Pekan & pasar Kudat", "nearAirport": "Lapangan Terbang Kudat", "nearKK": "Kota Kinabalu", "weatherTitle": "Cuaca di Tip", "weatherFallback": "Hangat dan berangin sepanjang tahun, biasanya 25–32°C. Matahari terbenam di sini memang memukau.", "weatherSun": "Matahari terbit {r} · Terbenam {s}", "qrTitle": "Imbas untuk menempah", "qrSub": "Cetak untuk risalah, papan tanda dan kad bilik.", "qrDownload": "Muat turun QR"});
     Object.assign(I18N.zh, {"navAvail": "空房查询", "navReviews": "住客评价", "availEyebrow": "实时感受，无需猜测", "availTitle": "查询空房", "availSubtitle": "选择木屋，然后点选入住和退房日期。带斜纹的日期已被预订。", "availLegendFree": "可订", "availLegendBooked": "已订", "availLegendSel": "您的日期", "availDemoNote": "此为演示数据。正式版将与业主的 Google 日历或表格同步。", "calSummaryTitle": "您的住宿", "calPickIn": "请选择入住日期", "calPickOut": "请选择退房日期", "calBookThese": "预订这些日期", "calAskWa": "通过 WhatsApp 询问", "calUnavailable": "所选日期中有部分夜晚已被预订。", "offerLongTitle": "连住优惠", "offerLongDesc": "自动适用：住满 3 晚减 5%，住满 5 晚减 10%。", "offerWeekTitle": "平日小憩", "offerWeekDesc": "仅限周日至周四入住，在预订面板输入代码 <b>WEEKDAY</b>。", "offerDirectTitle": "直订优惠", "offerDirectDesc": "省下订房平台费用。输入代码 <b>DIRECT10</b> 即可享房费 9 折。", "offerNote": "房费仅适用一项最优惠折扣。优惠不适用于附加项目及可退还押金。", "promoLabel": "优惠代码", "promoApply": "使用", "promoOk": "优惠码已使用", "promoBad": "此代码不适用于所选日期。", "promoLong": "连住优惠", "promoWeekdayName": "平日小憩 (WEEKDAY)", "promoDirectName": "直订优惠 (DIRECT10)", "waEnquiryBtn": "通过 WhatsApp 发送此预订", "slotTaken": "该房型在这些日期已无空房，请选择其他日期。", "galEyebrow": "走进我们", "galTitle": "Tampat Do Aman 的日子", "revEyebrow": "住客亲口说", "revTitle": "住客评价", "revBadge": "Google 评分", "revNote": "此为演示用示例评价，上线前请替换为真实住客评价。", "nearEyebrow": "近在咫尺", "nearTitle": "周边", "nearSubtitle": "从度假村出发的大约车程。", "nearTip": "婆罗洲之角", "nearLonghouse": "龙古斯长屋村落", "nearTown": "古达镇与市场", "nearAirport": "古达机场", "nearKK": "亚庇", "weatherTitle": "海角天气", "weatherFallback": "全年温暖多风，通常 25–32°C。这里的日落是重头戏。", "weatherSun": "日出 {r} · 日落 {s}", "qrTitle": "扫码预订", "qrSub": "可印在传单、标牌和房卡上。", "qrDownload": "下载二维码"});
+    Object.assign(I18N.en, {"mnavDates": "Dates"});
+    Object.assign(I18N.bm, {"mnavDates": "Tarikh"});
+    Object.assign(I18N.zh, {"mnavDates": "日期"});
     // Some new strings contain <b>; setLanguage only uses innerHTML for <strong>, so use <strong>.
     ['en','bm','zh'].forEach(l => { Object.keys(I18N[l]).forEach(k => { if (/^offer(Week|Direct)Desc$/.test(k)) I18N[l][k] = I18N[l][k].replace(/<b>/g,'<strong>').replace(/<\/b>/g,'</strong>'); }); });
 
@@ -3447,6 +3459,13 @@
         cal.sel.out = iso;
       }
       renderCalendar();
+      syncSearchDates();
+    }
+
+    function syncSearchDates() {
+      const a = document.getElementById('searchCheckIn'), b = document.getElementById('searchCheckOut');
+      if (a) a.value = cal.sel.in || '';
+      if (b) b.value = cal.sel.out || '';
     }
 
     function calWaText() {
