@@ -86,6 +86,92 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #2E7D7B;
     }
+
+    /* =====================================================================
+       MOBILE GLASS BOTTOM NAV (phones only, below the md breakpoint where
+       the desktop nav appears)
+       ===================================================================== */
+    .mnav { display: none; }
+    @media (max-width: 767px) {
+      .mnav {
+        display: block;
+        position: fixed;
+        left: 50%;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        width: min(calc(100% - 24px), 420px);
+        z-index: 40; /* below drawer/modals (z-50) and toast (z-60) */
+        padding: 6px;
+        border-radius: 9999px; /* matches the site's pill buttons and language switcher */
+        background: rgba(251, 248, 243, 0.78); /* sand tint */
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 16px 36px -12px rgba(24, 43, 50, 0.30), /* navy tone, like shadow-floating */
+                    0 0 0 1px rgba(24, 43, 50, 0.05);
+      }
+      .mnav-list { position: relative; display: flex; align-items: stretch; }
+      .mnav-pill {
+        position: absolute; top: 0; left: 0; height: 100%;
+        border-radius: 9999px;
+        background: rgba(212, 106, 78, 0.14); /* terracotta tint */
+        box-shadow: inset 0 0 0 1px rgba(212, 106, 78, 0.28);
+        opacity: 0; transform: translateX(0) scale(0.9);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .mnav-pill.is-on { opacity: 1; }
+      .mnav-item {
+        position: relative; z-index: 1;
+        flex: 1 1 0; min-width: 0; min-height: 56px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        padding: 6px 2px;
+        font: inherit; font-size: 11px; font-weight: 600; line-height: 1.1;
+        color: #435861; /* navySoft */
+        background: none; border: 0; cursor: pointer; text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.25s ease;
+      }
+      .mnav-ico {
+        position: relative; display: block; width: 22px; height: 22px;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .mnav-ico svg {
+        display: block; width: 22px; height: 22px; fill: none; stroke: currentColor;
+        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+      }
+      .mnav-item span.mnav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mnav-item.is-active { color: #b85439; /* terracottaDark */ }
+      .mnav-item.is-active .mnav-ico { transform: translateY(-2px); }
+      .mnav-item.is-active .mnav-ico svg { stroke: #d46a4e; /* terracotta */ }
+      .mnav-item.mnav-book { color: #d46a4e; }
+      .mnav-item:focus-visible { outline: 2px solid #2e7d7b; /* seaglass */ outline-offset: -2px; border-radius: 9999px; }
+      .mnav-item:active .mnav-ico { transform: scale(0.92); }
+
+      /* Count badge mirrors the header's add-on counter (#drawerBadgeCount) */
+      .mnav-badge {
+        display: none; position: absolute; top: -6px; right: -10px;
+        min-width: 16px; height: 16px; padding: 0 4px; border-radius: 9999px;
+        background: #d46a4e; color: #fff;
+        font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+        box-shadow: 0 0 0 2px rgba(251, 248, 243, 0.95);
+      }
+      .mnav-badge.is-on { display: block; }
+
+      /* Keep the footer clear of the floating bar */
+      body > footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important; }
+      /* Toast sits above the bar */
+      #toastBanner { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+    }
+    /* Solid fallback when backdrop-filter is unsupported */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .mnav { background: rgba(251, 248, 243, 0.98); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mnav-pill, .mnav-item, .mnav-ico { transition: none !important; }
+    }
   </style>
 </head>
 <body class="bg-sand text-navy antialiased selection:bg-terracotta/20 selection:text-navy">
@@ -1098,6 +1184,33 @@
     </div>
   </div>
 
+  <!-- MOBILE GLASS BOTTOM NAVIGATION (phones only) -->
+  <nav id="mobile-nav" class="mnav" aria-label="Quick navigation">
+    <div class="mnav-list">
+      <span class="mnav-pill" aria-hidden="true"></span>
+      <a href="#top" class="mnav-item" data-target="top">
+        <span class="mnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9"/></svg></span>
+        <span class="mnav-label" data-i18n="mnavHome">Home</span>
+      </a>
+      <a href="#stays" class="mnav-item" data-target="stays">
+        <span class="mnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 15h18"/><path d="M3 20v-2M21 20v-2"/><path d="M7 9V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/></svg></span>
+        <span class="mnav-label" data-i18n="mnavStays">Stays</span>
+      </a>
+      <button type="button" class="mnav-item mnav-book" onclick="openBookingDrawer()">
+        <span class="mnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg><span id="mnavBadge" class="mnav-badge" aria-hidden="true"></span></span>
+        <span class="mnav-label" data-i18n="mnavBook">Book</span>
+      </button>
+      <a href="#addons" class="mnav-item" data-target="addons">
+        <span class="mnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+        <span class="mnav-label" data-i18n="mnavExplore">Experiences</span>
+      </a>
+      <a href="#facilities" class="mnav-item" data-target="facilities">
+        <span class="mnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/></svg></span>
+        <span class="mnav-label" data-i18n="mnavFacilities">Facilities</span>
+      </a>
+    </div>
+  </nav>
+
   <!-- Non-blocking Toast Feedback Banner -->
   <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-navy text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-floating border border-white/15">
   </div>
@@ -1352,6 +1465,11 @@
         navAddons: 'Kudat Experiences',
         navFacilities: 'Facilities & Rules',
         bookNowBtn: 'Book Stay',
+        mnavHome: 'Home',
+        mnavStays: 'Stays',
+        mnavBook: 'Book',
+        mnavExplore: 'Experiences',
+        mnavFacilities: 'Facilities',
         heroBadge: 'Tip of Borneo · Kudat Eco-Retreat',
         heroLocationTag: 'Kampung Bavanggazo, Simpang Mengayau · Sabah',
         heroTitle: 'Golden horizons & timber calm at the northern tip of Borneo.',
@@ -1465,6 +1583,11 @@
         navAddons: 'Pengalaman Kudat',
         navFacilities: 'Fasiliti & Peraturan',
         bookNowBtn: 'Tempah Kini',
+        mnavHome: 'Utama',
+        mnavStays: 'Penginapan',
+        mnavBook: 'Tempah',
+        mnavExplore: 'Pengalaman',
+        mnavFacilities: 'Fasiliti',
         heroBadge: 'Tip of Borneo · Eko-Retret Kudat',
         heroLocationTag: 'Kampung Bavanggazo, Simpang Mengayau · Sabah',
         heroTitle: 'Ufuk keemasan & ketenangan kayu di hujung utara Borneo.',
@@ -1578,6 +1701,11 @@
         navAddons: '古达特色体验',
         navFacilities: '设施与须知',
         bookNowBtn: '立即预订',
+        mnavHome: '首页',
+        mnavStays: '住宿',
+        mnavBook: '预订',
+        mnavExplore: '体验',
+        mnavFacilities: '设施',
         heroBadge: '婆罗洲之角 · 古达生态度假屋',
         heroLocationTag: '甘榜巴旺加佐，辛邦孟加瑶 · 沙巴',
         heroTitle: '婆罗洲最北端的金色海平线与静谧原木时光',
@@ -2844,6 +2972,89 @@
     });
 
     // =====================================================================
+    // MOBILE BOTTOM NAV: sliding pill + scroll-spy + badge mirror
+    // =====================================================================
+    function initMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      if (!nav) return;
+      const pill = nav.querySelector('.mnav-pill');
+      const items = Array.from(nav.querySelectorAll('.mnav-item[data-target]'));
+      const sections = items.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+      let activeId = null;
+      let ticking = false;
+
+      function movePill() {
+        const el = items.find(a => a.dataset.target === activeId);
+        if (!el) { pill.classList.remove('is-on'); return; }
+        pill.style.width = el.offsetWidth + 'px';
+        pill.style.transform = 'translateX(' + el.offsetLeft + 'px) scale(1)';
+        pill.classList.add('is-on');
+      }
+
+      function setActive(id) {
+        if (id === activeId) return;
+        activeId = id;
+        items.forEach(a => {
+          const on = a.dataset.target === id;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+        movePill();
+      }
+
+      function spy() {
+        ticking = false;
+        const line = window.innerHeight * 0.4; // reading line
+        let current = null;
+        sections.forEach(sec => {
+          const r = sec.getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) current = sec.id;
+        });
+        setActive(current);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+      }, { passive: true });
+      window.addEventListener('resize', () => { movePill(); spy(); });
+
+      // Scroll so the section heading clears the sticky banner + header
+      items.forEach(a => {
+        a.addEventListener('click', e => {
+          const sec = document.getElementById(a.dataset.target);
+          if (!sec) return;
+          e.preventDefault();
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          let top = 0;
+          if (a.dataset.target !== 'top') {
+            // banner and header both stick at top:0, so the covered height is the taller of the two
+            const banner = document.getElementById('demo-banner');
+            const header = document.querySelector('header');
+            const offset = Math.max(banner ? banner.offsetHeight : 0, header ? header.offsetHeight : 0) + 8;
+            top = sec.getBoundingClientRect().top + window.scrollY - offset;
+          }
+          window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+
+      // Mirror the header's add-on counter onto the Book tab
+      const srcBadge = document.getElementById('drawerBadgeCount');
+      const navBadge = document.getElementById('mnavBadge');
+      if (srcBadge && navBadge) {
+        const syncBadge = () => {
+          navBadge.textContent = srcBadge.textContent;
+          navBadge.classList.toggle('is-on', !srcBadge.classList.contains('hidden'));
+        };
+        new MutationObserver(syncBadge).observe(srcBadge, {
+          attributes: true, childList: true, characterData: true, subtree: true
+        });
+        syncBadge();
+      }
+
+      spy();
+    }
+
+    // =====================================================================
     // INITIALIZATION
     // =====================================================================
     (function initApp() {
@@ -2868,6 +3079,7 @@
 
       loadSavedGuestInfo();
       setLanguage('en');
+      initMobileNav();
     })();
   </script>
 </body>
