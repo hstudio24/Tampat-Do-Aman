@@ -209,7 +209,7 @@
   </style>
 </head>
 <body class="bg-sand text-navy antialiased selection:bg-terracotta/20 selection:text-navy">
-<div id="demo-banner" style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#664d03;padding:10px 16px;text-align:center;font:600 14px/1.4 system-ui,sans-serif;border-bottom:1px solid #ffda6a;">DEMO ONLY: design preview, not the official website. No payments are accepted here.</div>
+<div id="demo-banner" style="position:relative;z-index:9999;background:#fff3cd;color:#664d03;padding:10px 16px;text-align:center;font:600 14px/1.4 system-ui,sans-serif;border-bottom:1px solid #ffda6a;">DEMO ONLY: design preview, not the official website. No payments are accepted here.</div>
 
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION & TRILINGUAL SWITCHER (EN / BM / 中文)                 -->
@@ -262,7 +262,7 @@
 
         <!-- Open Booking Drawer Button -->
         <button type="button" onclick="openBookingDrawer()"
-          class="inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full shadow-sm transition cursor-pointer">
+          class="hidden md:inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full shadow-sm transition cursor-pointer">
           <span data-i18n="bookNowBtn">Book Stay</span>
           <span id="drawerBadgeCount" class="hidden bg-white text-terracotta text-[11px] font-bold px-1.5 py-0.2 rounded-full">1</span>
         </button>
@@ -345,7 +345,7 @@
           </label>
           <select id="searchAdults"
             class="w-full bg-transparent text-sm font-semibold text-navy focus:outline-none cursor-pointer">
-            <option value="1">1 <span data-i18n="adultUnit">Adult</span></option>
+            <option value="1">1 Adult</option>
             <option value="2" selected>2 Adults</option>
             <option value="3">3 Adults</option>
             <option value="4">4 Adults</option>
@@ -654,7 +654,7 @@
           <span class="inline-flex items-center gap-2 bg-sandCard border border-navy/10 rounded-full px-4 py-2 text-sm font-semibold shadow-sm"><b class="text-terracotta">~10 min</b> <span data-i18n="nearLonghouse">Rungus longhouse villages</span></span>
           <span class="inline-flex items-center gap-2 bg-sandCard border border-navy/10 rounded-full px-4 py-2 text-sm font-semibold shadow-sm"><b class="text-terracotta">~40 min</b> <span data-i18n="nearTown">Kudat town &amp; market</span></span>
           <span class="inline-flex items-center gap-2 bg-sandCard border border-navy/10 rounded-full px-4 py-2 text-sm font-semibold shadow-sm"><b class="text-terracotta">~45 min</b> <span data-i18n="nearAirport">Kudat Airport</span></span>
-          <span class="inline-flex items-center gap-2 bg-sandCard border border-navy/10 rounded-full px-4 py-2 text-sm font-semibold shadow-sm"><b class="text-terracotta">~3.5 hr</b> <span data-i18n="nearKK">Kota Kinabalu</span></span>
+          <span class="inline-flex items-center gap-2 bg-sandCard border border-navy/10 rounded-full px-4 py-2 text-sm font-semibold shadow-sm"><b class="text-terracotta">~3 hr</b> <span data-i18n="nearKK">Kota Kinabalu</span></span>
         </div>
         <div id="weatherCard" class="bg-navy text-white rounded-3xl p-5 shadow-floating">
           <div class="text-[11px] font-bold uppercase tracking-widest text-seaglassLight/80 mb-2" data-i18n="weatherTitle">Weather at the Tip</div>
@@ -906,7 +906,7 @@
   <!-- ===================================================================== -->
   <!-- FOOTER ATTRIBUTION                                                    -->
   <!-- ===================================================================== -->
-  <footer class="bg-sand border-t border-navy/10 py-8">
+  <footer class="bg-sand border-t border-navy/10 py-8 pb-28 md:pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-navySoft">
       <div>
         <span class="font-editorial font-semibold text-navy">Tampat Do Aman</span> · Kampung Bavanggazo, Simpang Mengayau, 89050 Kudat, Sabah
@@ -2298,13 +2298,14 @@
       const filteredUnits = STAYS_DATA.filter(unit => {
         const matchesCat = state.categoryFilter === 'all' || unit.category === state.categoryFilter;
         const matchesPax = !state.searchActive || unit.maxPax >= totalSearchedGuests;
-        return matchesCat && matchesPax;
+        const matchesDates = !state.searchActive || isRangeAvailable(unit.id, state.checkIn, state.checkOut);
+        return matchesCat && matchesPax && matchesDates;
       });
 
       if (filteredUnits.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full bg-sandCard rounded-3xl p-8 text-center border border-navy/10">
-            <p class="font-editorial text-lg font-semibold text-navy mb-2">No single unit fits ${totalSearchedGuests} guests in this category.</p>
+            <p class="font-editorial text-lg font-semibold text-navy mb-2">${STAYS_DATA.some(u => u.maxPax >= totalSearchedGuests) ? 'No unit is free for ' + state.checkIn + ' → ' + state.checkOut + ' in this category.' : 'No single unit fits ' + totalSearchedGuests + ' guests in this category.'}</p>
             <p class="text-sm text-navySoft mb-4">Try switching to "All Stays" or booking two coastal units together via WhatsApp.</p>
             <button type="button" onclick="setCategoryFilter('all'); resetSearchFilter();"
               class="bg-terracotta text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer">
@@ -3546,7 +3547,13 @@
         baseProceed();
       };
       const baseLang = setLanguage;
-      setLanguage = function (lang) { baseLang(lang); renderCalendar(); renderGallery(); renderWeather(); };
+      setLanguage = function (lang) {
+        baseLang(lang); renderCalendar(); renderGallery(); renderWeather();
+        [['searchAdults', 'searchAdults', 'Adult'], ['searchChildren', 'searchChildren', 'Child']].forEach(([id, key, sing]) => {
+          const sel = document.getElementById(id);
+          if (sel) Array.from(sel.options).forEach(o => { o.textContent = o.value + ' ' + ((state.lang === 'en' && o.value === '1') ? sing : t(key)); });
+        });
+      };
       const guest = document.getElementById('guestFullName');
       if (guest) guest.addEventListener('input', updateWaEnquiryLink);
     })();
